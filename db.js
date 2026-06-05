@@ -1,14 +1,18 @@
 /** Database config for database. */
 
-
 const { Client } = require("pg");
-const {DB_URI} = require("./config");
 
-let db = new Client({
-  connectionString: DB_URI
+let DB_URI;
+if (process.env.NODE_ENV === "test") {
+    DB_URI = "postgresql:///books_test";
+} else {
+    DB_URI = "postgresql:///express_bookstore";
+}
+
+const db = new Client({
+    connectionString: DB_URI
 });
 
 db.connect();
-
 
 module.exports = db;
